@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f8f9fb" />
+  <title>묻는힘 연구반 챗봇배포 실습</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <section class="chat-view" id="chat-view" aria-label="대화">
+      <header class="chat-header">
+        <h1 class="brand">묻는힘 연구반 <span>챗봇배포 실습</span></h1>
+        <button id="new-chat" class="new-chat" type="button"><span aria-hidden="true">＋</span> 새 대화</button>
+      </header>
+      <div class="conversation-area" id="conversation-area">
+        <div class="transcript" id="transcript" role="log" aria-label="대화 내용" aria-live="polite" aria-relevant="additions text"></div>
+      </div>
+      <div class="composer-area">
+        <p class="chat-error" id="chat-error" role="alert" hidden></p>
+        <form class="composer" id="chat-form">
+          <label class="sr-only" for="message-input">메시지</label>
+          <textarea id="message-input" name="message" rows="2" maxlength="8000" placeholder="메시지 입력" required></textarea>
+          <button class="send-button" id="send-button" type="submit" disabled><span id="send-label" class="sr-only">전송</span><span id="send-icon" aria-hidden="true">↑</span></button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <noscript>JavaScript를 활성화해 주세요.</noscript>
+</body>
+</html>

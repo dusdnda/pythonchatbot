@@ -1,0 +1,60 @@
+:root {
+  color-scheme: light;
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  font-synthesis: none;
+  --ink: #202733;
+  --muted: #777e88;
+  --line: #e0e4e9;
+  --paper: #f8f9fb;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; color: var(--ink); background: var(--paper); }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+button, a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid #8ba6d0; outline-offset: 4px; }
+.app-shell { min-height: 100svh; }
+.chat-view { height: 100svh; min-height: 360px; display: flex; flex-direction: column; background: #fff; }
+.chat-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 82px; padding: 0 36px; border-bottom: 1px solid #eef0f3; }
+.brand { margin: 0; color: var(--ink); font-size: 16px; font-weight: 650; letter-spacing: -.4px; }
+.brand span { font-weight: 400; color: var(--muted); margin-left: 12px; font-size: 14px; }
+.new-chat { display: flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 7px; background: #fff; color: #4c5664; padding: 8px 13px; font-size: 13px; white-space: nowrap; }
+.new-chat:hover:not(:disabled) { background: var(--paper); }
+.new-chat:disabled { opacity: .4; }
+.new-chat span { font-size: 18px; line-height: 1; }
+.conversation-area { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #d9dde4 transparent; padding: 36px max(24px, calc((100% - 760px) / 2)); }
+.transcript { display: flex; flex-direction: column; gap: 28px; }
+.message { max-width: 92%; align-self: flex-start; }
+.message-label { font-size: 12px; font-weight: 600; color: #77818e; margin-bottom: 9px; }
+.message-body { font-size: 15px; line-height: 1.85; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 4; }
+.message-user { align-self: flex-end; }
+.message-user .message-label { text-align: right; }
+.message-user .message-body { background: #f1f3f6; border-radius: 15px 4px 15px 15px; padding: 14px 19px; }
+.message-assistant { padding: 4px 0; }
+.message-pending .message-body { color: var(--muted); }
+.composer-area { width: min(800px, 100%); align-self: center; padding: 12px 20px 28px; }
+.composer { display: flex; align-items: flex-end; gap: 16px; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: #fafbfc; }
+.composer:focus-within { border-color: #aab5c5; }
+.composer textarea { flex: 1; width: 0; min-height: 50px; max-height: 200px; resize: none; border: 0; outline: none; padding: 2px 0; background: transparent; font-size: 15px; line-height: 1.7; color: var(--ink); }
+.composer textarea::placeholder { color: #939ba6; opacity: 1; }
+.composer textarea:disabled { opacity: .65; }
+.send-button { width: 36px; height: 36px; border: 0; border-radius: 50%; flex-shrink: 0; background: var(--ink); color: #fff; display: grid; place-items: center; }
+.send-button:hover:not(:disabled) { background: #3e4c61; }
+.send-button:disabled { background: #e4e7ec; color: #a6adb7; }
+#send-icon { font-size: 23px; line-height: 1; }
+.chat-error { color: #a52f2f; font-size: 13px; line-height: 1.7; margin: 0 0 12px; overflow-wrap: anywhere; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+noscript { position: fixed; bottom: 20px; width: 100%; text-align: center; font-size: 13px; }
+@media (max-width: 600px) {
+  .chat-header { min-height: 70px; padding: 0 18px; }
+  .brand { font-size: 14px; }
+  .brand span { display: block; margin: 5px 0 0; font-size: 11px; }
+  .new-chat { padding: 7px 10px; font-size: 12px; }
+  .conversation-area { padding: 25px 20px; }
+  .message { max-width: 96%; }
+  .composer-area { padding: 10px 14px max(18px, env(safe-area-inset-bottom)); }
+  .composer { gap: 12px; padding: 14px; }
+  .composer textarea { font-size: 16px; }
+}
